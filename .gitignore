@@ -1,0 +1,43 @@
+# Secrets et identifiants
+*.kdbx
+*.key
+*.key.pem
+private.key
+private/
+*.p12
+*.pfx
+*.cred
+.env
+*.env
+!*.env.example
+**/wg0.conf
+!**/wg0.conf.example
+.google_authenticator
+id_ed25519
+id_rsa
+*.hash
+wordlist*.txt
+
+# Exports sensibles et disques de VM
+config-*.xml
+*.vmem
+*.vmsn
+*.vmss
+*.raw
+*.dmp
+*.vmdk
+*.qcow2
+*.vdi
+*.iso
+*.img
+*.zip
+restic-*/
+rca-backup-*/
+*luks-header*
+
+# Fichiers locaux
+screenshots/
+.obsidian/workspace*.json
+__pycache__/
+*.pyc
+.venv/

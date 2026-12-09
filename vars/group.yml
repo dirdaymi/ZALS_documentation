@@ -1,0 +1,5 @@
+# À compléter dès que l’enseignant communique l’identifiant officiel.
+groupe: "{{GRPnn}}"
+numero: "{{nn}}"
+groupe_minuscule: "{{grpnn}}"
+domaine_ad: "{{grpnn}}.atlaslog.local"
