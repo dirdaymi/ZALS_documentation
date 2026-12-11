@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Le coffre de connaissances ZALS AtlasLog : architecture, playbook, tâches, rapport d'audit et annexes." />
+    <meta name="theme-color" content="#1e1e1e" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>ZALS AtlasLog — Coffre Obsidian</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#note-content">Aller au contenu de la note</a>
+    <div class="app-shell" id="app-shell">
+      <nav class="ribbon" aria-label="Barre d’outils du coffre">
+        <a class="vault-gem" href="/note/00-INDEX" data-note-link="00-INDEX" aria-label="Accueil du coffre ZALS AtlasLog">
+          <img src="/favicon.svg" alt="" width="28" height="28" />
+        </a>
+        <div class="ribbon-group">
+          <button class="ribbon-button active" id="ribbon-files" type="button" aria-label="Explorateur de fichiers" data-tooltip="Explorateur de fichiers"><span data-icon="files"></span></button>
+          <button class="ribbon-button" id="ribbon-search" type="button" aria-label="Recherche dans le coffre" data-tooltip="Recherche · Ctrl+Maj+F"><span data-icon="search"></span></button>
+          <button class="ribbon-button" id="ribbon-graph" type="button" aria-label="Ouvrir le graphe des liens" data-tooltip="Graphe des liens"><span data-icon="graph"></span></button>
+          <button class="ribbon-button" id="ribbon-recent" type="button" aria-label="Ouvrir une note récente" data-tooltip="Notes récentes"><span data-icon="clock"></span></button>
+        </div>
+        <div class="ribbon-group ribbon-bottom">
+          <a class="ribbon-button" href="/pilotage/" aria-label="Ouvrir le tableau de pilotage" data-tooltip="Tableau de pilotage"><span data-icon="dashboard"></span></a>
+          <button class="ribbon-button" id="ribbon-help" type="button" aria-label="Aide et raccourcis" data-tooltip="Aide et raccourcis"><span data-icon="help"></span></button>
+          <button class="ribbon-button" id="theme-toggle" type="button" aria-label="Basculer entre le thème sombre et clair" data-tooltip="Changer de thème"><span data-icon="sun"></span></button>
+        </div>
+      </nav>
+
+      <aside class="left-sidebar" id="left-sidebar" aria-label="Navigation du coffre">
+        <div class="vault-switcher">
+          <button class="vault-name" type="button" id="vault-home" aria-label="Ouvrir la note d’accueil">
+            <span class="vault-symbol">Z</span>
+            <span><strong>ZALS AtlasLog</strong><small>Coffre Obsidian</small></span>
+          </button>
+          <button class="icon-button desktop-collapse" id="left-collapse" type="button" aria-label="Replier le panneau gauche"><span data-icon="panel-left"></span></button>
+          <button class="icon-button mobile-close" id="left-close" type="button" aria-label="Fermer le panneau"><span data-icon="x"></span></button>
+        </div>
+
+        <section class="sidebar-panel" id="files-panel" aria-label="Explorateur de fichiers">
+          <div class="panel-heading">
+            <span>Explorateur de fichiers</span>
+            <div class="panel-actions">
+              <button class="icon-button" id="quick-open-button" type="button" aria-label="Ouvrir rapidement une note" title="Ouvrir rapidement · Ctrl+P"><span data-icon="quick-open"></span></button>
+              <button class="icon-button" id="collapse-folders" type="button" aria-label="Replier tous les dossiers" title="Replier les dossiers"><span data-icon="collapse"></span></button>
+            </div>
+          </div>
+          <div class="file-tree" id="file-tree" role="tree" aria-label="Notes du coffre"></div>
+        </section>
+
+        <section class="sidebar-panel search-sidebar" id="search-panel" aria-label="Recherche" hidden>
+          <div class="panel-heading"><span>Recherche</span><button class="icon-button" id="search-close" type="button" aria-label="Fermer la recherche"><span data-icon="x"></span></button></div>
+          <div class="sidebar-search-box">
+            <span data-icon="search"></span>
+            <input id="sidebar-search-input" type="search" placeholder="Rechercher dans les 18 notes…" autocomplete="off" aria-label="Rechercher dans tout le coffre" />
+          </div>
+          <div class="search-options"><span>Titres, contenu, code et propriétés</span><kbd>Ctrl Maj F</kbd></div>
+          <div class="search-results" id="sidebar-search-results" aria-live="polite"></div>
+        </section>
+      </aside>
+
+      <main class="workspace-main" aria-label="Lecteur de notes">
+        <div class="workspace-tabs">
+          <div class="mobile-nav-actions">
+            <button class="icon-button" id="mobile-files" type="button" aria-label="Ouvrir l’explorateur"><span data-icon="panel-left"></span></button>
+          </div>
+          <div class="navigation-actions">
+            <button class="icon-button" id="nav-back" type="button" aria-label="Page précédente" title="Précédent · Alt+←"><span data-icon="arrow-left"></span></button>
+            <button class="icon-button" id="nav-forward" type="button" aria-label="Page suivante" title="Suivant · Alt+→"><span data-icon="arrow-right"></span></button>
+          </div>
+          <div class="note-tab active" id="note-tab">
+            <span data-icon="file-text"></span>
+            <span id="tab-title">00-INDEX</span>
+            <span class="tab-dot" aria-hidden="true"></span>
+          </div>
+          <div class="tab-spacer"></div>
+          <button class="icon-button" id="new-quick-open" type="button" aria-label="Ouvrir une note" title="Ouvrir une note"><span data-icon="plus"></span></button>
+        </div>
+
+        <div class="view-header" id="view-header">
+          <div class="view-title-group">
+            <button class="icon-button mobile-nav-button" id="mobile-files-title" type="button" aria-label="Ouvrir l’explorateur"><span data-icon="files"></span></button>
+            <div class="breadcrumb" id="breadcrumb"><span>ZALS AtlasLog</span><span class="breadcrumb-separator">/</span><strong>00-INDEX</strong></div>
+          </div>
+          <div class="view-actions">
+            <button class="icon-button mode-button active" id="read-mode" type="button" aria-label="Mode lecture" title="Mode lecture"><span data-icon="book-open"></span></button>
+            <button class="icon-button mode-button" id="source-mode" type="button" aria-label="Afficher la source Markdown" title="Source Markdown"><span data-icon="code"></span></button>
+            <span class="action-separator"></span>
+            <button class="icon-button" id="print-note" type="button" aria-label="Imprimer ou exporter en PDF" title="Imprimer / exporter en PDF"><span data-icon="printer"></span></button>
+            <button class="icon-button" id="copy-note-link" type="button" aria-label="Copier le lien de la note" title="Copier le lien"><span data-icon="link"></span></button>
+            <button class="icon-button right-toggle" id="right-toggle" type="button" aria-label="Afficher ou masquer le panneau latéral" title="Panneau latéral"><span data-icon="panel-right"></span></button>
+          </div>
+        </div>
+
+        <div class="content-viewport" id="content-viewport">
+          <div class="loading-state" id="loading-state" aria-live="polite">
+            <span class="loading-gem"><img src="/favicon.svg" alt="" width="42" height="42" /></span>
+            <span>Ouverture du coffre…</span>
+          </div>
+          <article class="markdown-preview" id="note-content" tabindex="-1" hidden>
+            <div class="note-properties" id="note-properties"></div>
+            <div class="markdown-body" id="markdown-body"></div>
+          </article>
+          <section class="source-view" id="source-view" aria-label="Source Markdown" hidden>
+            <div class="source-notice"><span data-icon="lock"></span> Source en lecture seule · les fichiers du vault ne sont pas modifiés</div>
+            <textarea id="source-editor" readonly spellcheck="false" aria-label="Contenu Markdown de la note"></textarea>
+          </section>
+          <section class="graph-view" id="graph-view" aria-label="Graphe des liens du coffre" hidden>
+            <div class="graph-toolbar">
+              <div><span class="graph-kicker">VUE D’ENSEMBLE</span><h1>Graphe des liens</h1></div>
+              <div class="graph-toolbar-actions">
+                <label class="graph-search"><span data-icon="search"></span><input id="graph-search-input" type="search" placeholder="Filtrer une note…" aria-label="Filtrer les notes du graphe" /></label>
+                <button class="icon-button" id="graph-zoom-out" type="button" aria-label="Zoom arrière"><span data-icon="minus"></span></button>
+                <button class="icon-button" id="graph-zoom-in" type="button" aria-label="Zoom avant"><span data-icon="plus"></span></button>
+                <button class="icon-button" id="graph-fit" type="button" aria-label="Centrer le graphe" title="Centrer"><span data-icon="focus"></span></button>
+                <button class="icon-button" id="graph-close" type="button" aria-label="Fermer le graphe" title="Retour à la note"><span data-icon="x"></span></button>
+              </div>
+            </div>
+            <div class="graph-canvas-wrap" id="graph-canvas-wrap">
+              <canvas id="graph-canvas" aria-label="Graphe interactif. Cliquez sur un nœud pour ouvrir sa note."></canvas>
+              <div class="graph-legend" id="graph-legend"></div>
+              <div class="graph-help">Molette pour zoomer · glisser pour déplacer · cliquer pour ouvrir</div>
+            </div>
+          </section>
+          <div class="error-state" id="error-state" hidden>
+            <span data-icon="warning"></span>
+            <h2>Impossible d’ouvrir cette note</h2>
+            <p id="error-message">La note demandée est introuvable.</p>
+            <button class="button-primary" id="error-home" type="button">Revenir à l’accueil du coffre</button>
+          </div>
+        </div>
+      </main>
+
+      <aside class="right-sidebar" id="right-sidebar" aria-label="Informations de la note">
+        <div class="right-tabs" role="tablist" aria-label="Panneaux contextuels">
+          <button class="right-tab active" id="outline-tab" type="button" role="tab" aria-selected="true" aria-controls="outline-panel"><span data-icon="list"></span><span>Plan</span></button>
+          <button class="right-tab" id="backlinks-tab" type="button" role="tab" aria-selected="false" aria-controls="backlinks-panel"><span data-icon="backlinks"></span><span>Rétroliens</span><span class="count-badge" id="backlinks-count">0</span></button>
+          <button class="icon-button" id="right-close" type="button" aria-label="Replier le panneau droit"><span data-icon="panel-right"></span></button>
+        </div>
+        <section class="right-panel" id="outline-panel" role="tabpanel" aria-labelledby="outline-tab">
+          <div class="right-panel-heading">Plan de la note</div>
+          <nav class="outline-list" id="outline-list" aria-label="Titres de la note"></nav>
+        </section>
+        <section class="right-panel" id="backlinks-panel" role="tabpanel" aria-labelledby="backlinks-tab" hidden>
+          <div class="right-panel-heading">Notes liées à cette page</div>
+          <div class="backlinks-list" id="backlinks-list"></div>
+        </section>
+        <section class="note-details" id="note-details">
+          <div><span>Dossier</span><strong id="detail-folder">Racine</strong></div>
+          <div><span>Mots</span><strong id="detail-words">—</strong></div>
+          <div><span>Liens sortants</span><strong id="detail-links">—</strong></div>
+        </section>
+      </aside>
+    </div>
+
+    <div class="mobile-backdrop" id="mobile-backdrop" hidden></div>
+    <footer class="status-bar">
+      <div class="status-left"><span class="server-status"><i></i><span id="api-status">Connexion…</span></span><span id="status-note-count">18 notes</span><span class="status-optional" id="status-word-count"></span></div>
+      <div class="status-right"><button id="status-source" type="button">Markdown</button><span class="status-optional">Lecture seule</span><span>UTF-8</span><span class="status-optional">FR</span></div>
+    </footer>
+
+    <dialog class="quick-open-dialog" id="quick-open-dialog" aria-labelledby="quick-open-label">
+      <div class="quick-open-input-wrap">
+        <span data-icon="search"></span>
+        <input id="quick-open-input" type="text" autocomplete="off" placeholder="Ouvrir une note…" aria-label="Rechercher une note" />
+        <kbd>Échap</kbd>
+      </div>
+      <span id="quick-open-label" class="sr-only">Ouvrir rapidement une note</span>
+      <div class="quick-open-hint" id="quick-open-hint">Notes récentes et suggestions</div>
+      <div class="quick-open-results" id="quick-open-results" role="listbox" aria-label="Résultats"></div>
+      <div class="quick-open-footer"><span><kbd>↑</kbd><kbd>↓</kbd> naviguer</span><span><kbd>↵</kbd> ouvrir</span><span><kbd>Ctrl</kbd> + <kbd>P</kbd> ouvrir ce palette</span></div>
+    </dialog>
+
+    <dialog class="help-dialog" id="help-dialog" aria-labelledby="help-title">
+      <div class="dialog-heading"><div><span class="eyebrow">ZALS ATLASLOG</span><h2 id="help-title">Votre coffre, sur le web.</h2></div><button class="icon-button" id="help-close" type="button" aria-label="Fermer"><span data-icon="x"></span></button></div>
+      <p>Les 18 notes Markdown d’origine sont servies sans modification par des fonctions serverless. Les liens, encadrés, tableaux, propriétés et diagrammes sont interprétés comme dans Obsidian.</p>
+      <div class="shortcut-grid">
+        <div><span>Ouvrir une note</span><kbd>Ctrl P</kbd></div>
+        <div><span>Rechercher partout</span><kbd>Ctrl Maj F</kbd></div>
+        <div><span>Lecture / source</span><kbd>Ctrl E</kbd></div>
+        <div><span>Graphe des liens</span><kbd>Ctrl G</kbd></div>
+        <div><span>Page précédente</span><kbd>Alt ←</kbd></div>
+        <div><span>Imprimer / PDF</span><kbd>Ctrl Maj P</kbd></div>
+      </div>
+      <div class="help-note"><span data-icon="check"></span><span>Les cases cochées et le thème sont conservés uniquement dans ce navigateur.</span></div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <noscript><div class="noscript-message">JavaScript est nécessaire pour naviguer dans ce coffre Obsidian.</div></noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
