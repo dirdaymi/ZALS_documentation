@@ -802,7 +802,7 @@ import {
         return;
       }
 
-      if (event.target.id === 'dialog-close' || event.target === $('#task-dialog')) closeDialog();
+      if (event.target.closest('#dialog-close') || event.target === $('#task-dialog')) closeDialog();
     });
 
     document.addEventListener('change', (event) => {
