@@ -62,8 +62,10 @@ function servePreview(req, res) {
     res.end('Accès refusé');
     return;
   }
-  if (existsSync(file) && statSync(file).isDirectory()) file = resolve(file, 'index.html');
-  if (!existsSync(file) || !statSync(file).isFile()) file = resolve(dist, 'index.html');
+  const isVaultRoute = pathname === '/coffre' || pathname === '/graph' || pathname.startsWith('/note/');
+  if (isVaultRoute) file = resolve(dist, 'coffre/index.html');
+  else if (existsSync(file) && statSync(file).isDirectory()) file = resolve(file, 'index.html');
+  if (!isVaultRoute && (!existsSync(file) || !statSync(file).isFile())) file = resolve(dist, 'index.html');
   if (!existsSync(file)) {
     res.statusCode = 503;
     res.end('Build absent. Exécutez npm run build.');
@@ -93,6 +95,10 @@ const server = http.createServer(async (req, res) => {
   if (preview) {
     servePreview(req, res);
     return;
+  }
+
+  if (pathname === '/coffre' || pathname === '/coffre/' || pathname === '/graph' || pathname.startsWith('/note/')) {
+    req.url = '/coffre/index.html';
   }
 
   vite.middlewares(req, res, (error) => {

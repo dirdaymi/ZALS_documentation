@@ -12,6 +12,7 @@ export default defineConfig({
       input: {
         main: resolve(process.cwd(), 'index.html'),
         pilotage: resolve(process.cwd(), 'pilotage/index.html'),
+        coffre: resolve(process.cwd(), 'coffre/index.html'),
       },
       output: {
         manualChunks: {

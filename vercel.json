@@ -5,8 +5,9 @@
   "buildCommand": "npm run build && node \"$(npm prefix)/scripts/vercel-output.mjs\"",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/note/:path*", "destination": "/index.html" },
-    { "source": "/graph", "destination": "/index.html" }
+    { "source": "/coffre", "destination": "/coffre/index.html" },
+    { "source": "/note/:path*", "destination": "/coffre/index.html" },
+    { "source": "/graph", "destination": "/coffre/index.html" }
   ],
   "functions": {
     "api/notes.js": {

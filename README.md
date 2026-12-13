@@ -13,7 +13,7 @@ npm install
 npm run dev
 ```
 
-Ouvrir <http://localhost:5173>. Le serveur local combine Vite et les mêmes handlers d’API que ceux déployés sur Vercel.
+Ouvrir <http://localhost:5173> pour le pilotage Jira ou <http://localhost:5173/coffre/> pour le coffre Obsidian. Le serveur local combine Vite et les mêmes handlers d’API que ceux déployés sur Vercel.
 
 ```bash
 npm test          # vérifications du vault, des liens et de la recherche
@@ -35,7 +35,7 @@ Le fichier `vercel.json` configure déjà :
 - l’inclusion des notes Markdown dans chaque fonction ;
 - les en-têtes de cache et de sécurité.
 
-Le tableau existant reste disponible à **`/pilotage/`**. Il est copié à l’identique dans `dist/pilotage` pendant le build.
+Le tableau de pilotage Jira est disponible à **`/`** et **`/pilotage/`**. Le coffre Obsidian reste accessible à **`/coffre/`**, avec ses notes sous **`/note/...`** et son graphe sous **`/graph`**.
 
 ## Utilisation
 

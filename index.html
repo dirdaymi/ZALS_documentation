@@ -1,193 +1,295 @@
-<!doctype html>
-<html lang="fr" data-theme="dark">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Le coffre de connaissances ZALS AtlasLog : architecture, playbook, tâches, rapport d'audit et annexes." />
-    <meta name="theme-color" content="#1e1e1e" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>ZALS AtlasLog — Coffre Obsidian</title>
-  </head>
-  <body>
-    <a class="skip-link" href="#note-content">Aller au contenu de la note</a>
-    <div class="app-shell" id="app-shell">
-      <nav class="ribbon" aria-label="Barre d’outils du coffre">
-        <a class="vault-gem" href="/note/00-INDEX" data-note-link="00-INDEX" aria-label="Accueil du coffre ZALS AtlasLog">
-          <img src="/favicon.svg" alt="" width="28" height="28" />
-        </a>
-        <div class="ribbon-group">
-          <button class="ribbon-button active" id="ribbon-files" type="button" aria-label="Explorateur de fichiers" data-tooltip="Explorateur de fichiers"><span data-icon="files"></span></button>
-          <button class="ribbon-button" id="ribbon-search" type="button" aria-label="Recherche dans le coffre" data-tooltip="Recherche · Ctrl+Maj+F"><span data-icon="search"></span></button>
-          <button class="ribbon-button" id="ribbon-graph" type="button" aria-label="Ouvrir le graphe des liens" data-tooltip="Graphe des liens"><span data-icon="graph"></span></button>
-          <button class="ribbon-button" id="ribbon-recent" type="button" aria-label="Ouvrir une note récente" data-tooltip="Notes récentes"><span data-icon="clock"></span></button>
-        </div>
-        <div class="ribbon-group ribbon-bottom">
-          <a class="ribbon-button" href="/pilotage/" aria-label="Ouvrir le tableau de pilotage" data-tooltip="Tableau de pilotage"><span data-icon="dashboard"></span></a>
-          <button class="ribbon-button" id="ribbon-help" type="button" aria-label="Aide et raccourcis" data-tooltip="Aide et raccourcis"><span data-icon="help"></span></button>
-          <button class="ribbon-button" id="theme-toggle" type="button" aria-label="Basculer entre le thème sombre et clair" data-tooltip="Changer de thème"><span data-icon="sun"></span></button>
-        </div>
-      </nav>
+﻿<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pilotage du projet ZALS AtlasLog : architectures, démarche de réalisation, dépendances, kanban et historique des tâches.">
+  <title>ZALS AtlasLog — Pilotage du projet</title>
+  <link rel="stylesheet" href="/pilotage/styles.css">
+  <script type="module" src="/pilotage/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <div class="backdrop" aria-hidden="true"><span></span><span></span></div>
 
-      <aside class="left-sidebar" id="left-sidebar" aria-label="Navigation du coffre">
-        <div class="vault-switcher">
-          <button class="vault-name" type="button" id="vault-home" aria-label="Ouvrir la note d’accueil">
-            <span class="vault-symbol">Z</span>
-            <span><strong>ZALS AtlasLog</strong><small>Coffre Obsidian</small></span>
-          </button>
-          <button class="icon-button desktop-collapse" id="left-collapse" type="button" aria-label="Replier le panneau gauche"><span data-icon="panel-left"></span></button>
-          <button class="icon-button mobile-close" id="left-close" type="button" aria-label="Fermer le panneau"><span data-icon="x"></span></button>
+  <div class="site-header">
+    <nav class="topbar" aria-label="Navigation principale">
+      <a class="brand" href="#main" aria-label="ZALS AtlasLog, accueil du pilotage">
+        <span class="brand-mark" aria-hidden="true">Z</span>
+        <span><strong>ZALS</strong><small>ATLASLOG / PILOTAGE</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="#priorites">Priorités</a>
+        <a href="#architectures">Architectures</a>
+        <a href="#demarche">Démarche</a>
+        <a href="#taches">Suivi des tâches</a>
+      </div>
+      <div class="topbar-actions">
+        <a class="button button-small button-quiet" href="/coffre/">Ouvrir le coffre</a>
+        <button class="button button-small button-outline" id="reset-progress" type="button">Réinitialiser</button>
+      </div>
+    </nav>
+  </div>
+
+  <header class="hero">
+    <div class="hero-content">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> Projet intégrateur · Groupe ZALS</p>
+        <h1>Construire ensemble.<br><em>Livrer dans le bon ordre.</em></h1>
+        <p class="hero-intro">Visualisez les travaux simultanés, les prérequis qui font attendre l’équipe et l’évolution de chaque tâche, du socle jusqu’à la livraison finale.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#demarche">Voir la démarche de réalisation</a>
+          <a class="button button-quiet" href="#taches">Ouvrir le suivi des tâches</a>
         </div>
-
-        <section class="sidebar-panel" id="files-panel" aria-label="Explorateur de fichiers">
-          <div class="panel-heading">
-            <span>Explorateur de fichiers</span>
-            <div class="panel-actions">
-              <button class="icon-button" id="quick-open-button" type="button" aria-label="Ouvrir rapidement une note" title="Ouvrir rapidement · Ctrl+P"><span data-icon="quick-open"></span></button>
-              <button class="icon-button" id="collapse-folders" type="button" aria-label="Replier tous les dossiers" title="Replier les dossiers"><span data-icon="collapse"></span></button>
-            </div>
-          </div>
-          <div class="file-tree" id="file-tree" role="tree" aria-label="Notes du coffre"></div>
-        </section>
-
-        <section class="sidebar-panel search-sidebar" id="search-panel" aria-label="Recherche" hidden>
-          <div class="panel-heading"><span>Recherche</span><button class="icon-button" id="search-close" type="button" aria-label="Fermer la recherche"><span data-icon="x"></span></button></div>
-          <div class="sidebar-search-box">
-            <span data-icon="search"></span>
-            <input id="sidebar-search-input" type="search" placeholder="Rechercher dans les 18 notes…" autocomplete="off" aria-label="Rechercher dans tout le coffre" />
-          </div>
-          <div class="search-options"><span>Titres, contenu, code et propriétés</span><kbd>Ctrl Maj F</kbd></div>
-          <div class="search-results" id="sidebar-search-results" aria-live="polite"></div>
-        </section>
-      </aside>
-
-      <main class="workspace-main" aria-label="Lecteur de notes">
-        <div class="workspace-tabs">
-          <div class="mobile-nav-actions">
-            <button class="icon-button" id="mobile-files" type="button" aria-label="Ouvrir l’explorateur"><span data-icon="panel-left"></span></button>
-          </div>
-          <div class="navigation-actions">
-            <button class="icon-button" id="nav-back" type="button" aria-label="Page précédente" title="Précédent · Alt+←"><span data-icon="arrow-left"></span></button>
-            <button class="icon-button" id="nav-forward" type="button" aria-label="Page suivante" title="Suivant · Alt+→"><span data-icon="arrow-right"></span></button>
-          </div>
-          <div class="note-tab active" id="note-tab">
-            <span data-icon="file-text"></span>
-            <span id="tab-title">00-INDEX</span>
-            <span class="tab-dot" aria-hidden="true"></span>
-          </div>
-          <div class="tab-spacer"></div>
-          <button class="icon-button" id="new-quick-open" type="button" aria-label="Ouvrir une note" title="Ouvrir une note"><span data-icon="plus"></span></button>
+        <p class="local-note"><span aria-hidden="true"></span> Avancement et historique conservés sur cet appareil.</p>
+      </div>
+      <aside class="hero-status" aria-label="Résumé de l'avancement">
+        <div class="status-topline"><span>AVANCEMENT GLOBAL</span><span id="save-indicator">Enregistré localement</span></div>
+        <div class="global-progress-row">
+          <strong id="global-percent">0%</strong>
+          <div class="progress-track progress-large"><span id="global-progress"></span></div>
         </div>
-
-        <div class="view-header" id="view-header">
-          <div class="view-title-group">
-            <button class="icon-button mobile-nav-button" id="mobile-files-title" type="button" aria-label="Ouvrir l’explorateur"><span data-icon="files"></span></button>
-            <div class="breadcrumb" id="breadcrumb"><span>ZALS AtlasLog</span><span class="breadcrumb-separator">/</span><strong>00-INDEX</strong></div>
-          </div>
-          <div class="view-actions">
-            <button class="icon-button mode-button active" id="read-mode" type="button" aria-label="Mode lecture" title="Mode lecture"><span data-icon="book-open"></span></button>
-            <button class="icon-button mode-button" id="source-mode" type="button" aria-label="Afficher la source Markdown" title="Source Markdown"><span data-icon="code"></span></button>
-            <span class="action-separator"></span>
-            <button class="icon-button" id="print-note" type="button" aria-label="Imprimer ou exporter en PDF" title="Imprimer / exporter en PDF"><span data-icon="printer"></span></button>
-            <button class="icon-button" id="copy-note-link" type="button" aria-label="Copier le lien de la note" title="Copier le lien"><span data-icon="link"></span></button>
-            <button class="icon-button right-toggle" id="right-toggle" type="button" aria-label="Afficher ou masquer le panneau latéral" title="Panneau latéral"><span data-icon="panel-right"></span></button>
-          </div>
+        <p id="global-caption">0 tâche terminée sur 0</p>
+        <div class="status-grid">
+          <div><strong id="stat-ready">0</strong><span>Disponibles</span></div>
+          <div><strong id="stat-doing">0</strong><span>En cours et revue</span></div>
+          <div><strong id="stat-blocked">0</strong><span>Bloquées</span></div>
+          <div><strong id="stat-hours">0 h</strong><span>Charge estimée</span></div>
         </div>
-
-        <div class="content-viewport" id="content-viewport">
-          <div class="loading-state" id="loading-state" aria-live="polite">
-            <span class="loading-gem"><img src="/favicon.svg" alt="" width="42" height="42" /></span>
-            <span>Ouverture du coffre…</span>
-          </div>
-          <article class="markdown-preview" id="note-content" tabindex="-1" hidden>
-            <div class="note-properties" id="note-properties"></div>
-            <div class="markdown-body" id="markdown-body"></div>
-          </article>
-          <section class="source-view" id="source-view" aria-label="Source Markdown" hidden>
-            <div class="source-notice"><span data-icon="lock"></span> Source en lecture seule · les fichiers du vault ne sont pas modifiés</div>
-            <textarea id="source-editor" readonly spellcheck="false" aria-label="Contenu Markdown de la note"></textarea>
-          </section>
-          <section class="graph-view" id="graph-view" aria-label="Graphe des liens du coffre" hidden>
-            <div class="graph-toolbar">
-              <div><span class="graph-kicker">VUE D’ENSEMBLE</span><h1>Graphe des liens</h1></div>
-              <div class="graph-toolbar-actions">
-                <label class="graph-search"><span data-icon="search"></span><input id="graph-search-input" type="search" placeholder="Filtrer une note…" aria-label="Filtrer les notes du graphe" /></label>
-                <button class="icon-button" id="graph-zoom-out" type="button" aria-label="Zoom arrière"><span data-icon="minus"></span></button>
-                <button class="icon-button" id="graph-zoom-in" type="button" aria-label="Zoom avant"><span data-icon="plus"></span></button>
-                <button class="icon-button" id="graph-fit" type="button" aria-label="Centrer le graphe" title="Centrer"><span data-icon="focus"></span></button>
-                <button class="icon-button" id="graph-close" type="button" aria-label="Fermer le graphe" title="Retour à la note"><span data-icon="x"></span></button>
-              </div>
-            </div>
-            <div class="graph-canvas-wrap" id="graph-canvas-wrap">
-              <canvas id="graph-canvas" aria-label="Graphe interactif. Cliquez sur un nœud pour ouvrir sa note."></canvas>
-              <div class="graph-legend" id="graph-legend"></div>
-              <div class="graph-help">Molette pour zoomer · glisser pour déplacer · cliquer pour ouvrir</div>
-            </div>
-          </section>
-          <div class="error-state" id="error-state" hidden>
-            <span data-icon="warning"></span>
-            <h2>Impossible d’ouvrir cette note</h2>
-            <p id="error-message">La note demandée est introuvable.</p>
-            <button class="button-primary" id="error-home" type="button">Revenir à l’accueil du coffre</button>
-          </div>
-        </div>
-      </main>
-
-      <aside class="right-sidebar" id="right-sidebar" aria-label="Informations de la note">
-        <div class="right-tabs" role="tablist" aria-label="Panneaux contextuels">
-          <button class="right-tab active" id="outline-tab" type="button" role="tab" aria-selected="true" aria-controls="outline-panel"><span data-icon="list"></span><span>Plan</span></button>
-          <button class="right-tab" id="backlinks-tab" type="button" role="tab" aria-selected="false" aria-controls="backlinks-panel"><span data-icon="backlinks"></span><span>Rétroliens</span><span class="count-badge" id="backlinks-count">0</span></button>
-          <button class="icon-button" id="right-close" type="button" aria-label="Replier le panneau droit"><span data-icon="panel-right"></span></button>
-        </div>
-        <section class="right-panel" id="outline-panel" role="tabpanel" aria-labelledby="outline-tab">
-          <div class="right-panel-heading">Plan de la note</div>
-          <nav class="outline-list" id="outline-list" aria-label="Titres de la note"></nav>
-        </section>
-        <section class="right-panel" id="backlinks-panel" role="tabpanel" aria-labelledby="backlinks-tab" hidden>
-          <div class="right-panel-heading">Notes liées à cette page</div>
-          <div class="backlinks-list" id="backlinks-list"></div>
-        </section>
-        <section class="note-details" id="note-details">
-          <div><span>Dossier</span><strong id="detail-folder">Racine</strong></div>
-          <div><span>Mots</span><strong id="detail-words">—</strong></div>
-          <div><span>Liens sortants</span><strong id="detail-links">—</strong></div>
-        </section>
+        <div class="rule-strip"><span>01</span> Socles <i></i> <span>02</span> Challenges <i></i> <span>03</span> Bonus</div>
       </aside>
     </div>
+  </header>
 
-    <div class="mobile-backdrop" id="mobile-backdrop" hidden></div>
-    <footer class="status-bar">
-      <div class="status-left"><span class="server-status"><i></i><span id="api-status">Connexion…</span></span><span id="status-note-count">18 notes</span><span class="status-optional" id="status-word-count"></span></div>
-      <div class="status-right"><button id="status-source" type="button">Markdown</button><span class="status-optional">Lecture seule</span><span>UTF-8</span><span class="status-optional">FR</span></div>
-    </footer>
-
-    <dialog class="quick-open-dialog" id="quick-open-dialog" aria-labelledby="quick-open-label">
-      <div class="quick-open-input-wrap">
-        <span data-icon="search"></span>
-        <input id="quick-open-input" type="text" autocomplete="off" placeholder="Ouvrir une note…" aria-label="Rechercher une note" />
-        <kbd>Échap</kbd>
+  <main id="main">
+    <section class="section priority-section" id="priorites" aria-labelledby="priority-title">
+      <div class="section-heading split-heading">
+        <div>
+          <p class="section-index">01 / POINT DE DÉPART</p>
+          <h2 id="priority-title">Quoi faire maintenant&nbsp;?</h2>
+          <p>Les tâches dont tous les prérequis sont terminés. Les cartes en cours ou en revue restent visibles dans le suivi.</p>
+        </div>
+        <div class="member-tabs" role="group" aria-label="Filtrer les priorités par membre">
+          <button type="button" class="active" data-priority-member="Tous" aria-pressed="true">Tous</button>
+          <button type="button" data-priority-member="Louki" aria-pressed="false">Louki</button>
+          <button type="button" data-priority-member="Soufiane" aria-pressed="false">Soufiane</button>
+          <button type="button" data-priority-member="Zakaria" aria-pressed="false">Zakaria</button>
+          <button type="button" data-priority-member="Anouar" aria-pressed="false">Anouar</button>
+        </div>
       </div>
-      <span id="quick-open-label" class="sr-only">Ouvrir rapidement une note</span>
-      <div class="quick-open-hint" id="quick-open-hint">Notes récentes et suggestions</div>
-      <div class="quick-open-results" id="quick-open-results" role="listbox" aria-label="Résultats"></div>
-      <div class="quick-open-footer"><span><kbd>↑</kbd><kbd>↓</kbd> naviguer</span><span><kbd>↵</kbd> ouvrir</span><span><kbd>Ctrl</kbd> + <kbd>P</kbd> ouvrir ce palette</span></div>
-    </dialog>
-
-    <dialog class="help-dialog" id="help-dialog" aria-labelledby="help-title">
-      <div class="dialog-heading"><div><span class="eyebrow">ZALS ATLASLOG</span><h2 id="help-title">Votre coffre, sur le web.</h2></div><button class="icon-button" id="help-close" type="button" aria-label="Fermer"><span data-icon="x"></span></button></div>
-      <p>Les 18 notes Markdown d’origine sont servies sans modification par des fonctions serverless. Les liens, encadrés, tableaux, propriétés et diagrammes sont interprétés comme dans Obsidian.</p>
-      <div class="shortcut-grid">
-        <div><span>Ouvrir une note</span><kbd>Ctrl P</kbd></div>
-        <div><span>Rechercher partout</span><kbd>Ctrl Maj F</kbd></div>
-        <div><span>Lecture / source</span><kbd>Ctrl E</kbd></div>
-        <div><span>Graphe des liens</span><kbd>Ctrl G</kbd></div>
-        <div><span>Page précédente</span><kbd>Alt ←</kbd></div>
-        <div><span>Imprimer / PDF</span><kbd>Ctrl Maj P</kbd></div>
+      <div class="priority-grid" id="priority-list" aria-live="polite"></div>
+      <div class="parallel-note">
+        <span class="note-icon" aria-hidden="true">P</span>
+        <div><strong>Travaillez en parallèle, pas les uns après les autres.</strong><p>Pendant que Louki prépare le réseau, Anouar peut préparer le dépôt, le coffre, la PKI et AWS, Soufiane installer Windows Server, et Zakaria préparer ses VM et l’application. Seules les dépendances explicites imposent une attente.</p></div>
       </div>
-      <div class="help-note"><span data-icon="check"></span><span>Les cases cochées et le thème sont conservés uniquement dans ce navigateur.</span></div>
-    </dialog>
+    </section>
 
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <noscript><div class="noscript-message">JavaScript est nécessaire pour naviguer dans ce coffre Obsidian.</div></noscript>
-    <script type="module" src="/src/main.js"></script>
-  </body>
+    <section class="section alerts-section" aria-labelledby="alerts-title">
+      <div class="section-heading compact-heading">
+        <p class="section-index">À VERROUILLER</p>
+        <h2 id="alerts-title">Quatre points de vigilance</h2>
+      </div>
+      <div class="alert-grid">
+        <article class="alert-card critical"><span class="alert-number">01</span><div><h3>Le Lynis initial est irrattrapable</h3><p>Sur chaque VM Linux, réalisez l’audit initial juste après l’installation, avant le durcissement, pour conserver la comparaison.</p><span class="alert-ref">P0-07f · Tous</span></div></article>
+        <article class="alert-card critical"><span class="alert-number">02</span><div><h3>PingCastle avant les GPO</h3><p>Le premier rapport doit être produit juste après la promotion AD et avant toute remédiation.</p><span class="alert-ref">SO-02b · Soufiane</span></div></article>
+        <article class="alert-card"><span class="alert-number">03</span><div><h3>AWS précède la sauvegarde</h3><p>Le bucket et le compte <code>svc-backup</code> d’Anouar sont nécessaires à la sauvegarde 3-2-1 de Zakaria.</p><span class="alert-ref">AN-05 avant ZA-06</span></div></article>
+        <article class="alert-card"><span class="alert-number">04</span><div><h3>Volatility ferme les challenges</h3><p>C12 vient après les autres challenges. La réponse à incident B8 est réalisée en tout dernier.</p><span class="alert-ref">AN-16 puis AN-21</span></div></article>
+      </div>
+    </section>
+
+    <section class="section arch-section" id="architectures" aria-labelledby="arch-title">
+      <div class="section-heading split-heading">
+        <div>
+          <p class="section-index">02 / ARCHITECTURES</p>
+          <h2 id="arch-title">Comprendre l’infrastructure</h2>
+          <p>La vue physique explique où tournent les VM et comment les sites sont reliés. La vue logique précise les zones, le sens des flux et les règles de filtrage.</p>
+        </div>
+        <div class="arch-tabs" role="group" aria-label="Vue d'architecture">
+          <button type="button" class="active" data-arch-view="physique" aria-pressed="true">Physique</button>
+          <button type="button" data-arch-view="logique" aria-pressed="false">Logique et flux</button>
+          <button type="button" data-arch-view="adressage" aria-pressed="false">Adressage</button>
+          <button type="button" data-arch-view="inventaire" aria-pressed="false">Inventaire VM</button>
+        </div>
+      </div>
+
+      <div class="arch-panel" data-arch-panel="physique"><div data-architecture-mount="physical"></div></div>
+      <div class="arch-panel" data-arch-panel="logique" hidden><div data-architecture-mount="logical"></div></div>
+
+      <div class="arch-panel" data-arch-panel="adressage" hidden>
+        <div class="arch-addressing table-card">
+          <div class="table-scroll"><table class="ref-table">
+            <thead><tr><th>Sous-réseau</th><th>Zone</th><th>Passerelle OPNsense</th><th>Hôtes</th><th>Transport</th></tr></thead>
+            <tbody>
+              <tr><td><code>10.100.0.0/27</code></td><td><span class="zone-tag mgmt">MGMT</span></td><td>10.100.0.2</td><td>.2 vpn, .3 siem, .4 admin</td><td>VMnet2 chez Louki</td></tr>
+              <tr><td><code>10.100.0.32/27</code></td><td><span class="zone-tag prod">PROD</span></td><td>10.100.0.33</td><td>.34 dc</td><td>WireGuard wg-prod, UDP 51821</td></tr>
+              <tr><td><code>10.100.0.64/27</code></td><td><span class="zone-tag dmz">DMZ</span></td><td>10.100.0.65</td><td>.66 web, .67 db</td><td>WireGuard wg-dmz, UDP 51822</td></tr>
+              <tr><td><code>10.100.0.96/27</code></td><td><span class="zone-tag muted">Réservé</span></td><td>Non attribuée</td><td>Aucun</td><td>Non utilisé</td></tr>
+              <tr><td><code>10.100.0.128/27</code></td><td><span class="zone-tag app">APP</span></td><td>10.100.0.129</td><td>.130 k3s, bonus</td><td>WireGuard wg-app, UDP 51824</td></tr>
+              <tr><td><code>10.100.0.160/27</code></td><td><span class="zone-tag ext">EXT</span></td><td>10.100.0.161</td><td>.162 cli</td><td>WireGuard wg-ext, UDP 51823</td></tr>
+            </tbody>
+          </table></div>
+          <div class="addr-notes">
+            <div class="addr-note"><strong>Convention WireGuard</strong><p>Sur la VM, l’adresse est en <code>/27</code>. Dans OPNsense, le peer est en <code>/32</code> pour lier une clé à une seule adresse.</p></div>
+            <div class="addr-note"><strong>DNS et NTP</strong><p>Chaque VM utilise la passerelle de sa zone. Unbound relaie la zone AD <code>{{grpnn}}.atlaslog.local</code> vers le DC.</p></div>
+            <div class="addr-note"><strong>Publication simulée</strong><p><code>www.{{grpnn}}.atlaslog.local</code> pointe vers <code>10.100.0.161</code> dans <code>/etc/hosts</code> de atl-cli uniquement.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="arch-panel" data-arch-panel="inventaire" hidden>
+        <div class="arch-inventory table-card">
+          <div class="table-scroll"><table class="ref-table">
+            <thead><tr><th>VM</th><th>Rôle</th><th>OS</th><th>PC</th><th>Zone</th><th>IP</th><th>RAM</th></tr></thead>
+            <tbody>
+              <tr><td><code>atl-vpn-{{GRPnn}}</code></td><td>Pare-feu, WireGuard, NAT, Suricata</td><td>OPNsense</td><td>Louki</td><td>Toutes</td><td>.2 / .33 / .65 / .129 / .161</td><td>3 Go</td></tr>
+              <tr><td><code>atl-siem-{{GRPnn}}</code></td><td>Wazuh</td><td>Ubuntu 24.04</td><td>Louki</td><td>MGMT</td><td>10.100.0.3</td><td>4 Go</td></tr>
+              <tr><td><code>atl-admin-{{GRPnn}}</code></td><td>Poste d’administration</td><td>Ubuntu 24.04 + Xfce</td><td>Louki</td><td>MGMT</td><td>10.100.0.4</td><td>2 Go</td></tr>
+              <tr><td><code>atl-dc-{{GRPnn}}</code></td><td>AD DS, DNS, Kerberos</td><td>Windows Server 2022</td><td>Soufiane</td><td>PROD</td><td>10.100.0.34</td><td>4 Go</td></tr>
+              <tr><td><code>atl-web-{{GRPnn}}</code></td><td>nginx et application Flask</td><td>Ubuntu 24.04</td><td>Zakaria</td><td>DMZ</td><td>10.100.0.66</td><td>1 Go</td></tr>
+              <tr><td><code>atl-db-{{GRPnn}}</code></td><td>PostgreSQL sur LUKS</td><td>Ubuntu 24.04</td><td>Zakaria</td><td>DMZ</td><td>10.100.0.67</td><td>1 Go</td></tr>
+              <tr><td><code>atl-cli-{{GRPnn}}</code></td><td>Client de test</td><td>Ubuntu 24.04</td><td>Anouar</td><td>EXT</td><td>10.100.0.162</td><td>2 Go</td></tr>
+              <tr><td><code>atl-rca-{{GRPnn}}</code></td><td>AC racine hors ligne</td><td>Ubuntu 24.04 minimal</td><td>Anouar</td><td>Aucune</td><td>Aucune</td><td>512 Mo</td></tr>
+              <tr><td><code>atl-ica-{{GRPnn}}</code></td><td>AC émettrice hors ligne</td><td>Ubuntu 24.04 minimal</td><td>Anouar</td><td>Aucune</td><td>Aucune</td><td>512 Mo</td></tr>
+              <tr><td><code>atl-k3s-{{GRPnn}}</code></td><td>Cluster K3s, bonus</td><td>Ubuntu 24.04</td><td>Anouar</td><td>APP</td><td>10.100.0.130</td><td>3 Go</td></tr>
+            </tbody>
+          </table></div>
+          <p class="table-note">Source unique des valeurs : <code>01-Architecture/Valeurs-de-reference.md</code>. Le réseau 10.100.0.96/27 reste réservé et inutilisé.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section chrono-section" id="demarche" aria-labelledby="delivery-title">
+      <div class="section-heading split-heading">
+        <div>
+          <p class="section-index">03 / DÉMARCHE DE RÉALISATION</p>
+          <h2 id="delivery-title">Le grand schéma du projet</h2>
+          <p>Chaque jalon est découpé en travaux simultanés et en séquences obligatoires. Les cartes indiquent le responsable et ce qu’il attend avant de pouvoir continuer.</p>
+        </div>
+        <div class="chrono-controls"><label class="hide-done"><input id="chrono-critical-only" type="checkbox"> Chemin directeur seulement</label></div>
+      </div>
+
+      <div class="delivery-principles" aria-label="Lecture de la démarche">
+        <div><span>A</span><p><strong>Même étape</strong>Les tâches peuvent être réalisées simultanément par leurs responsables.</p></div>
+        <div><span>B</span><p><strong>Étape séquentielle</strong>Les tâches sont exécutées dans l’ordre affiché.</p></div>
+        <div><span>C</span><p><strong>Prérequis explicite</strong>La ligne « Attend » identifie la tâche et le membre qui bloquent la suite.</p></div>
+      </div>
+
+      <div class="execution-map-shell">
+        <div class="execution-map-heading">
+          <div><p class="mini-label">VUE PANORAMIQUE</p><h3>Les quatre responsables, les huit jalons, toutes les dépendances</h3><p>Les cartes d’un même jalon peuvent avancer simultanément dès que leurs prérequis sont terminés. Ouvrez une cellule pour voir toutes ses tâches, puis une tâche pour connaître son attente exacte.</p></div>
+          <div class="map-legend" aria-label="Légende du schéma"><span><i class="map-key ready"></i>Prête</span><span><i class="map-key waiting"></i>En attente</span><span><i class="map-key critical"></i>Chemin directeur</span></div>
+        </div>
+        <div class="execution-map-scroll" tabindex="0" aria-label="Grand schéma des tâches par membre et par jalon">
+          <div class="execution-map" id="execution-map"></div>
+        </div>
+        <p class="execution-map-note">Sélectionnez un jalon dans l’en-tête pour atteindre son séquencement détaillé. Les tâches restantes d’une cellule sont accessibles avec « Afficher tout ».</p>
+      </div>
+
+      <div class="delivery-subheading"><div><p class="mini-label">JALONS ET CHARGE</p><h3>Progression par étape</h3></div><p>Sélectionnez une carte pour filtrer le kanban correspondant.</p></div>
+      <div class="roadmap" id="roadmap" aria-label="Jalons du projet"></div>
+
+      <div class="critical-path">
+        <p class="mini-label">CHEMIN DIRECTEUR À SURVEILLER</p>
+        <div class="cp-track" id="critical-track" aria-label="Chemin directeur"></div>
+        <p class="cp-note">Cette chaîne donne la coordination principale. Les dépendances complètes restent celles affichées sur chaque tâche ; plusieurs branches peuvent avancer en même temps.</p>
+      </div>
+
+      <div class="delivery-subheading timeline-subheading"><div><p class="mini-label">SÉQUENCEMENT OPÉRATIONNEL</p><h3>Les étapes, les travaux simultanés et les synchronisations</h3></div><p>Chaque carte précise le responsable, la charge et le prérequis qui fait attendre la suite.</p></div>
+      <div class="timeline" id="timeline"></div>
+      <div class="timeline-legend">
+        <span><span class="status-dot available"></span> Disponible</span>
+        <span><span class="status-dot blocked"></span> Bloquée</span>
+        <span><span class="status-dot doing"></span> En cours</span>
+        <span><span class="status-dot review"></span> Revue</span>
+        <span><span class="status-dot done"></span> Terminée</span>
+      </div>
+
+      <div class="handoffs" aria-labelledby="handoffs-title">
+        <div class="handoffs-heading">
+          <div><p class="mini-label">POINTS DE SYNCHRONISATION</p><h3 id="handoffs-title">Qui attend quoi pour continuer&nbsp;?</h3><p>Les relations sont calculées à partir des prérequis non terminés. Les attentes entre membres sont mises en avant.</p></div>
+          <button type="button" class="button button-small button-outline" id="handoff-toggle" aria-expanded="false">Afficher toutes les attentes</button>
+        </div>
+        <div class="handoff-summary" id="handoff-summary"></div>
+        <div class="handoff-list" id="handoff-list"></div>
+      </div>
+
+      <div class="challenge-order">
+        <div><p class="mini-label">APRÈS TOUS LES SOCLES</p><h3>Ordre des challenges</h3><p>Le numéro du challenge ne correspond pas au numéro de partie du cahier des charges. Volatility reste le dernier.</p></div>
+        <ol id="challenge-order-list" aria-label="Challenges C1 à C12"></ol>
+      </div>
+    </section>
+
+    <section class="section tasks-section" id="taches" aria-labelledby="tasks-title">
+      <div class="section-heading split-heading">
+        <div>
+          <p class="section-index">04 / SUIVI DES TÂCHES</p>
+          <h2 id="tasks-title">Un suivi de type Jira</h2>
+          <p>Déplacez les cartes entre les colonnes ou changez leur statut dans le détail. Chaque évolution est datée dans l’activité.</p>
+        </div>
+        <div class="view-switch" role="group" aria-label="Présentation des tâches">
+          <button type="button" class="active" data-task-view="kanban" aria-pressed="true">Kanban</button>
+          <button type="button" data-task-view="members" aria-pressed="false">Par membre</button>
+        </div>
+      </div>
+
+      <div class="filters" aria-label="Filtres des tâches">
+        <label class="search-field">
+          <span class="sr-only">Rechercher une tâche</span>
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+          <input id="search" type="search" placeholder="Rechercher : LO-02, WireGuard, preuve…" autocomplete="off">
+        </label>
+        <label><span class="sr-only">Filtrer par membre</span><select id="filter-member"><option value="all">Tous les membres</option><option>Louki</option><option>Soufiane</option><option>Zakaria</option><option>Anouar</option></select></label>
+        <label><span class="sr-only">Filtrer par niveau</span><select id="filter-level"><option value="all">Tous les niveaux</option><option value="S">Socle</option><option value="C">Challenge</option><option value="B">Bonus</option></select></label>
+        <label><span class="sr-only">Filtrer par statut</span><select id="filter-status"><option value="all">Tous les statuts</option><option value="available">Disponible</option><option value="blocked">Bloquée</option><option value="doing">En cours</option><option value="review">Revue</option><option value="done">Terminée</option></select></label>
+        <label class="hide-done"><input id="hide-done" type="checkbox"> Masquer les terminées</label>
+        <button id="clear-filters" class="text-button" type="button">Effacer les filtres</button>
+      </div>
+      <div class="results-line"><p id="results-count" aria-live="polite"></p><p><span class="status-dot available"></span> Disponible <span class="status-dot blocked"></span> Bloquée <span class="status-dot doing"></span> En cours <span class="status-dot review"></span> Revue <span class="status-dot done"></span> Terminée</p></div>
+
+      <div class="tasks-layout">
+        <div class="tasks-workspace">
+          <div class="kanban-board" id="kanban-board"></div>
+          <div class="task-board" id="task-board" hidden></div>
+          <div class="empty-state" id="empty-state" hidden><strong>Aucune tâche ne correspond.</strong><p>Élargissez votre recherche ou effacez les filtres.</p></div>
+        </div>
+        <aside class="activity-panel" aria-labelledby="activity-title">
+          <div class="activity-head"><div><p class="mini-label">HISTORIQUE LOCAL</p><h3 id="activity-title">Activité récente</h3></div><span id="activity-count">0</span></div>
+          <p class="activity-intro">Statuts, déblocages automatiques et notes d’avancement sont enregistrés sur cet appareil.</p>
+          <div class="activity-filters" role="group" aria-label="Filtrer l’activité">
+            <button type="button" class="active" data-activity-filter="all" aria-pressed="true">Tout</button>
+            <button type="button" data-activity-filter="status" aria-pressed="false">Statuts</button>
+            <button type="button" data-activity-filter="comment" aria-pressed="false">Notes</button>
+          </div>
+          <ol class="activity-list" id="activity-list"></ol>
+          <button type="button" class="activity-more" id="activity-more" hidden>Afficher davantage</button>
+        </aside>
+      </div>
+
+      <details class="routines">
+        <summary><span><strong>Routines de toute l’équipe</strong><small>À pratiquer pendant tout le projet</small></span><span class="summary-action">Afficher</span></summary>
+        <div class="routine-grid" id="routine-list"></div>
+      </details>
+    </section>
+
+    <section class="section closing-section" aria-labelledby="method-title">
+      <div><p class="section-index">NOTRE MÉTHODE</p><h2 id="method-title">«&nbsp;Terminé&nbsp;» ne veut pas dire «&nbsp;ça marche sur ma machine&nbsp;».</h2></div>
+      <ol class="method-list">
+        <li><span>1</span><div><strong>Exécuter et vérifier</strong><p>Suivre la procédure du playbook et obtenir le résultat attendu.</p></div></li>
+        <li><span>2</span><div><strong>Déposer la preuve</strong><p>Capture lisible, hostname visible, aucun secret et index des preuves à jour.</p></div></li>
+        <li><span>3</span><div><strong>Faire relire</strong><p>Pull Request approuvée par le relecteur désigné avant le statut «&nbsp;Terminée&nbsp;».</p></div></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer><div class="brand footer-brand"><span class="brand-mark" aria-hidden="true">Z</span><span><strong>ZALS</strong><small>ATLASLOG / PILOTAGE</small></span></div><p>Les commandes détaillées restent dans le playbook.<br>Cette page sert à coordonner le travail et à conserver son évolution.</p><a href="#main">Retour en haut</a></footer>
+
+  <dialog id="task-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-shell">
+      <button class="dialog-close" id="dialog-close" type="button" aria-label="Fermer"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
+      <div id="dialog-content"></div>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><div class="noscript">Activez JavaScript pour consulter et mettre à jour le tableau de bord.</div></noscript>
+</body>
 </html>
