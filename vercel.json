@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
   "installCommand": "npm ci --include=dev",
-  "buildCommand": "npm run build && node scripts/vercel-output.mjs",
+  "buildCommand": "npm run build && node \"$(npm prefix)/scripts/vercel-output.mjs\"",
   "outputDirectory": "dist",
   "rewrites": [
     { "source": "/note/:path*", "destination": "/index.html" },

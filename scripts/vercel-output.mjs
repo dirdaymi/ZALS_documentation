@@ -3,23 +3,24 @@ import {
   existsSync,
   mkdirSync,
   rmSync,
-  writeFileSync,
 } from 'node:fs';
 import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const root = process.cwd();
-const dist = resolve(root, 'dist');
-const output = resolve(root, '.vercel/output');
-const staticOutput = resolve(output, 'static');
+// npm exécute vite à la racine du package, même lorsque Vercel appelle la
+// commande depuis pilotage/. Le builder attend néanmoins dist dans ce dernier.
+const projectRoot = fileURLToPath(new URL('../', import.meta.url));
+const source = resolve(projectRoot, 'dist');
+const target = resolve(process.cwd(), 'dist');
 
-if (!existsSync(resolve(dist, 'index.html'))) {
-  throw new Error('Le build Vite est absent : dist/index.html est introuvable.');
+if (!existsSync(resolve(source, 'index.html'))) {
+  throw new Error(`Le build Vite est absent : ${resolve(source, 'index.html')} est introuvable.`);
 }
 
-// Ne pas supprimer .vercel/output/functions : les builders des API peuvent y écrire.
-rmSync(staticOutput, { recursive: true, force: true });
-mkdirSync(staticOutput, { recursive: true });
-cpSync(dist, staticOutput, { recursive: true });
-writeFileSync(resolve(output, 'config.json'), `${JSON.stringify({ version: 3 }, null, 2)}\n`);
+if (source !== target) {
+  rmSync(target, { recursive: true, force: true });
+  mkdirSync(target, { recursive: true });
+  cpSync(source, target, { recursive: true });
+}
 
-console.log('Sortie Vercel préparée dans .vercel/output/static.');
+console.log(`Sortie Vercel synchronisée dans ${target}.`);
